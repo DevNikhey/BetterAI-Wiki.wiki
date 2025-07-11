@@ -17,6 +17,9 @@ Welcome to the official wiki for **BetterAI**.
    - Drop `BetterAI.jar` into your `/plugins` folder.
    - Restart or reload your server.
 
+4. **Follow the [Setup Guide](https://github.com/DevNikhey/BetterAI-Wiki/wiki/Setup-Guide)**  
+   Learn how to configure the plugin using `settings.yml` and set up moderation features.
+
 ---
 
 ## 🔐 Permissions
