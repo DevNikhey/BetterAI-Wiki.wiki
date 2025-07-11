@@ -33,7 +33,7 @@ Welcome to the official wiki for **BetterAI**.
 | `betterai.command.reload`          | Reload the plugin, including settings and localization.           |
 | `betterai.command.setting`         | Open the global settings menu.                                    |
 | `betterai.command.personal`        | Open the personal settings menu.                                  |
-
+| `betterai.command.players`         | Open the player overview menu.                                    |
 ---
 
 ## 💬 Need Help? Feature Request? Bug Report?
