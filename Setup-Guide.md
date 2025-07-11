@@ -11,6 +11,7 @@ Welcome to the setup guide for **BetterAI**. This page explains the `settings.ym
 3. **Place the plugin JAR** in your `/plugins` folder
 4. **Start your server**
 5. **Enter your License Key** in the `settings.yml` file
+6. **Restart your server**
 
 ---
 
