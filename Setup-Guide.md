@@ -1,168 +1,151 @@
-# ⚙️ BetterAI - Setup Guide
+# Setup Guide
 
-Welcome to the setup guide for **BetterAI**. This page explains the `settings.yml` file and how to get your plugin running quickly and securely.
-
----
-
-## ✅ Quick Setup Steps
-
-1. **Install [ProtocolLib](https://www.spigotmc.org/resources/protocollib.1997/)**
-2. **Get a License Key** from our [Discord server](https://discord.gg/4bAkyQUUXK)
-3. **Place the plugin JAR** in your `/plugins` folder
-4. **Start your server**
-5. **Enter your License Key** in the `settings.yml` file
-6. **Restart your server**
+This guide walks you through installing and configuring BetterAI on your Minecraft server.
 
 ---
 
-## 📄 Managing Settings
+## Step 1: Install ProtocolLib
 
-The main configuration file is located at:  
-`/plugins/BetterAI/settings.yml`
+BetterAI requires [ProtocolLib](https://www.spigotmc.org/resources/protocollib.1997/) to function.
 
-To make setup even easier, use the in-game GUI with:
-
-```
-/ai setting
-```
-
-This GUI allows you to enable/disable moderation filters and adjust behavior in real-time.
+1. Download the latest version of ProtocolLib
+2. Place the `.jar` file in your server's `/plugins` folder
+3. Restart your server
 
 ---
 
-## 🧾 Explanation of `settings.yml`
+## Step 2: Install BetterAI
 
-### 🔐 Validation
+1. Place `BetterAI.jar` into your `/plugins` folder
+2. Start your server — the plugin will generate its configuration files
+3. Stop the server
+
+---
+
+## Step 3: Enter Your License Key
+
+1. Open `/plugins/BetterAI/settings.yml`
+2. Find the `Validation` section at the top:
 
 ```yaml
 Validation:
   License_Key: ""
 ```
 
-- **License_Key**: Insert the license key you received from our Discord server after verifying your purchase.
+3. Paste your license key between the quotes
+4. Save the file
+
+> Don't have a license key? Join our [Discord](https://discord.gg/4bAkyQUUXK) and open a ticket to get one.
 
 ---
 
-### 🔔 Webhook
+## Step 4: Configure the Plugin
+
+Start your server again. BetterAI is now active with default settings. You can configure everything in two ways:
+
+### Option A: In-Game GUI (Recommended)
+
+Use the command:
+```
+/bai setting
+```
+This opens a visual menu where you can toggle filters, adjust moderation categories, and manage keywords.
+
+### Option B: Edit `settings.yml`
+
+Open `/plugins/BetterAI/settings.yml` and adjust settings manually. See the [Configuration](https://github.com/DevNikhey/BetterAI-Wiki/wiki/Configuration) page for a full breakdown.
+
+---
+
+## Step 5: Set Up Keywords (Optional)
+
+BetterAI supports a custom keyword filter loaded from a text file:
+
+1. Open `/plugins/BetterAI/keywords.txt`
+2. Add one keyword per line
+3. Use `#` for comments
+4. Prefix with `regex:` for regex patterns
+
+**Example `keywords.txt`:**
+```
+# Blocked words
+badword
+anotherbadword
+
+# Regex pattern example
+regex:b[a@]dw[o0]rd
+```
+
+Keywords are also manageable through the in-game menu (`/bai setting`).
+
+---
+
+## Step 6: Set Up Discord Webhook (Optional)
+
+To receive moderation alerts in a Discord channel:
+
+1. In Discord, go to **Channel Settings > Integrations > Webhooks**
+2. Create a new webhook and copy the URL
+3. In `settings.yml`, paste the URL:
 
 ```yaml
 Webhook:
-  Admin: ""
+  Admin: "https://discord.com/api/webhooks/your-webhook-url"
 ```
 
-- **Admin**: Insert a Discord webhook URL to receive moderation logs and AI alerts.
-
----
-
-### 🛡️ Moderation
-
-These settings control what content is filtered and how players interact with messages.
+4. Make sure reporting is enabled:
 
 ```yaml
 Moderation:
   Options:
-    Delete_Button: true
-    View_Button: true
-    Report_To_Admins: true
     Report_To_Webhook: true
-  Features:
-    Sexual: true
-    Sexual_Minor: true
-    Hate: true
-    Harassment: true
-    Self_Harm: true
-    Self_Harm_Intention: true
-    Self_Harm_Instruction: true
-    Threatening: true
-    Violence: true
-    Violence_Graphic: true
-  Filter:
-    Url:
-      Enabled: true
-      Exceptions: []
-    Keyword:
-      Enabled: true
-      List: ["regex:^.*\\.trusted\\.org$", "nikhey.vip"]
-    Similarity:
-      Enabled: true
-      Percentage: 80
-    Caps:
-      Enabled: true
-      Percentage: 60
 ```
 
-Each section enables or disables specific moderation checks like filtering links, detecting hate speech, and controlling the use of capital letters.
+See the [Discord Webhook](https://github.com/DevNikhey/BetterAI-Wiki/wiki/Discord-Webhook) page for more details.
 
 ---
 
-### 📅 Date & Location Formatting
+## Step 7: Set Up Database (Optional)
+
+By default, BetterAI stores data in per-player YAML files. For larger servers, you can enable database storage:
 
 ```yaml
-Date_Format: "dd.MM.yyyy HH:mm:ss"
-Date_Format_Short: "dd.MM.yyyy HH:mm"
-Date_Format_Month: "dd.MM HH:mm"
-Location_Format: "{world} {x}, {y}, {z}"
+Database:
+  Enabled: true
+  Type: SQLITE  # or MYSQL, MARIADB
 ```
 
-These control how timestamps and coordinates are displayed in messages.
+See the [Database](https://github.com/DevNikhey/BetterAI-Wiki/wiki/Database) page for full setup instructions.
 
 ---
 
-### 📦 Commands
+## Step 8: Configure the AI Chatbot (Optional)
+
+BetterAI includes an AI chatbot that players can interact with:
 
 ```yaml
-Command_Aliases: [betterai, bai]
+Chatbot:
+  Enabled: true
+  Cooldown: 10
+  Response_Prefix: "&8[&bAI&8]&7 "
 ```
 
-These are aliases to call the plugin with.
+You can customize the chatbot's behavior by adding `.txt` files to the `/plugins/BetterAI/chatbot/` folder. Each file can contain context/instructions that shape how the AI responds.
 
 ---
 
-### 🌍 Localization
+## Verify Everything Works
 
-```yaml
-Locale: en
-```
-
-Set your preferred language.
-
----
-
-### 🖊️ Chat Prefix
-
-```yaml
-Prefix: "&8[&8$BetterAI&8]&7 "
-```
-
-Customize the message prefix shown in chat or logs.
+1. Join your server
+2. Type a test message in chat — you should see admin UI buttons if you have the `betterai.admin.deletemessage` permission
+3. Run `/bai stats` to see the statistics panel
+4. Run `/bai ask Hello!` to test the chatbot
 
 ---
 
-### 🐢 Lag Logger
+## Next Steps
 
-```yaml
-Log_Lag_Over_Milis: 100
-```
-
-Logs processes that take longer than 100ms. Set to -1 to disable.
-
----
-
-### 🪛 Debugging
-
-```yaml
-Debug: []
-```
-
-Enable specific debug sections if needed for support.
-
----
-
-### 🚫 Do Not Touch
-
-```yaml
-Version: 1
-```
-
-Do not modify this unless instructed by support.
-
+- [Commands](https://github.com/DevNikhey/BetterAI-Wiki/wiki/Commands) — Full list of commands
+- [Permissions](https://github.com/DevNikhey/BetterAI-Wiki/wiki/Permissions) — All permission nodes
+- [Configuration](https://github.com/DevNikhey/BetterAI-Wiki/wiki/Configuration) — Detailed settings reference
+- [Features](https://github.com/DevNikhey/BetterAI-Wiki/wiki/Features) — In-depth feature explanations
